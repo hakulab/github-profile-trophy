@@ -48,6 +48,7 @@
           src = ./.;
           hooks = {
             eslint.enable = true;
+            markdownlint-cli2.settings.configPath = "";
             prettier.enable = true;
             taplo.enable = true;
             tsc.enable = true;
