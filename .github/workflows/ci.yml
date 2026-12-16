@@ -15,21 +15,20 @@ concurrency:
 
 jobs:
   nix:
-    uses: hakulab/devkit/.github/workflows/nix.yml@v3
+    permissions:
+      contents: read
+      id-token: write
+    uses: hakulab/devkit/.github/workflows/nix.yml@v8
     with:
-      macos: false
-    secrets:
-      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      macos: never
 
   node:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/node.yml@v3
+    uses: hakulab/devkit/.github/workflows/node.yml@v8
     with:
       coverage: false
-    secrets:
-      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
   result:
     name: CI Result
@@ -43,4 +42,4 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v3
+        uses: hakulab/devkit/.github/actions/ci-result@v8
